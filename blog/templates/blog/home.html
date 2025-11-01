@@ -1,0 +1,172 @@
+{% extends 'blog/base.html' %}
+{% load static %}
+
+{% block title %}Кирилл Котюжан - Программист Python{% endblock %}
+
+{% block content %}
+<!-- Hero Section -->
+<section class="hero">
+    <div class="hero-container">
+        <div class="hero-content">
+            <div class="hero-text">
+                <div class="hero-photo-container">
+                    <img src="{% static 'images/photo.jpg' %}" alt="Кирилл Котюжан" class="hero-photo">
+                </div>
+                <div class="hero-text-content">
+                    <h1 class="hero-title">
+                        Привет! Я <span class="highlight">Кирилл Котюжан</span>
+                    </h1>
+                    <h2 class="hero-subtitle">
+                        Программист Python & Веб-разработчик
+                    </h2>
+                    <p class="hero-description">
+                        Изучаю язык программирования Python и в будущем хочу заниматься разработкой сайтов. 
+                        Здесь я делюсь своим опытом изучения программирования и создаю интересные проекты.
+                    </p>
+                    
+                    <div class="hero-buttons">
+                        <a href="{% url 'blog_list' %}" class="btn btn-primary">
+                            <i class="fas fa-blog"></i> Читать блог
+                        </a>
+                        <a href="{% url 'about' %}" class="btn btn-secondary">
+                            <i class="fas fa-user"></i> Обо мне
+                        </a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="hero-image">
+                <div class="code-window">
+                    <div class="window-header">
+                        <div class="window-controls">
+                            <span class="control red"></span>
+                            <span class="control yellow"></span>
+                            <span class="control green"></span>
+                        </div>
+                        <div class="window-title">main.py</div>
+                    </div>
+                    <div class="window-content">
+                        <pre><code class="python">def hello_world():
+    print("Привет, мир!")
+    return "Я изучаю Python!"
+
+if __name__ == "__main__":
+    message = hello_world()
+    print(f"Результат: {message}")</code></pre>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Skills Section -->
+<section class="skills-section">
+    <div class="container">
+        <h2 class="section-title">Мои навыки</h2>
+        <div class="skills-grid">
+            {% for skill in skills %}
+            <div class="skill-card">
+                <div class="skill-icon">
+                    {% if skill.category == 'programming' %}
+                        <i class="fab fa-python"></i>
+                    {% elif skill.category == 'framework' %}
+                        <i class="fas fa-code"></i>
+                    {% elif skill.category == 'tools' %}
+                        <i class="fas fa-tools"></i>
+                    {% else %}
+                        <i class="fas fa-star"></i>
+                    {% endif %}
+                </div>
+                <h3 class="skill-name">{{ skill.name }}</h3>
+                <div class="skill-level">
+                    <div class="skill-bar">
+                        <div class="skill-progress" style="width: {{ skill.level }}%"></div>
+                    </div>
+                    <span class="skill-percentage">{{ skill.level }}%</span>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<!-- Recent Posts Section -->
+<section class="recent-posts">
+    <div class="container">
+        <div class="section-header">
+            <h2 class="section-title">Последние посты</h2>
+            <a href="{% url 'blog_list' %}" class="view-all-link">
+                Все посты <i class="fas fa-arrow-right"></i>
+            </a>
+        </div>
+        
+        <div class="posts-grid">
+            {% for post in recent_posts %}
+            <article class="post-card">
+                {% if post.featured_image %}
+                <div class="post-image">
+                    <img src="{{ post.featured_image.url }}" alt="{{ post.title }}">
+                </div>
+                {% endif %}
+                
+                <div class="post-content">
+                    <div class="post-meta">
+                        <span class="post-date">
+                            <i class="fas fa-calendar"></i>
+                            {{ post.created_at|date:"d.m.Y" }}
+                        </span>
+                        {% if post.category %}
+                        <span class="post-category">
+                            <i class="fas fa-tag"></i>
+                            {{ post.category.name }}
+                        </span>
+                        {% endif %}
+                    </div>
+                    
+                    <h3 class="post-title">
+                        <a href="{% url 'post_detail' post.slug %}">{{ post.title }}</a>
+                    </h3>
+                    
+                    <p class="post-excerpt">
+                        {{ post.excerpt|default:post.content|truncatewords:20 }}
+                    </p>
+                    
+                    <div class="post-footer">
+                        <a href="{% url 'post_detail' post.slug %}" class="read-more">
+                            Читать далее <i class="fas fa-arrow-right"></i>
+                        </a>
+                        <div class="post-stats">
+                            <span class="views">
+                                <i class="fas fa-eye"></i> {{ post.views_count }}
+                            </span>
+                        </div>
+                    </div>
+                </div>
+            </article>
+            {% empty %}
+            <div class="no-posts">
+                <i class="fas fa-blog"></i>
+                <h3>Пока нет постов</h3>
+                <p>Скоро здесь появятся интересные статьи о программировании!</p>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<!-- CTA Section -->
+<section class="cta-section">
+    <div class="container">
+        <div class="cta-content">
+            <h2>Готовы начать проект вместе?</h2>
+            <p>Если у вас есть интересная идея или вы хотите сотрудничать, давайте обсудим!</p>
+            <a href="{% url 'contact' %}" class="btn btn-primary btn-large">
+                <i class="fas fa-envelope"></i> Связаться со мной
+            </a>
+        </div>
+    </div>
+</section>
+{% endblock %}
+
+

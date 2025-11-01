@@ -1,0 +1,151 @@
+{% extends 'blog/base.html' %}
+{% load static %}
+
+{% block title %}Контакты - Кирилл Котюжан{% endblock %}
+
+{% block content %}
+<div class="contact-page">
+    <div class="container">
+        <!-- Page Header -->
+        <div class="page-header">
+            <h1 class="page-title">Свяжитесь со мной</h1>
+            <p class="page-subtitle">Я всегда открыт для новых возможностей и интересных проектов</p>
+        </div>
+
+        <div class="contact-content">
+            <!-- Contact Info -->
+            <div class="contact-info">
+                <h2>Давайте обсудим ваш проект</h2>
+                <p>
+                    Если у вас есть интересная идея для веб-сайта или приложения, 
+                    или вы хотите сотрудничать, я буду рад обсудить это с вами!
+                </p>
+                
+                <div class="contact-methods">
+                    <div class="contact-method">
+                        <div class="method-icon">
+                            <i class="fas fa-envelope"></i>
+                        </div>
+                        <div class="method-info">
+                            <h3>Email</h3>
+                            <p>kirillodessa2024@gmail.com</p>
+                            <a href="mailto:kirill.kotyuzhan@example.com" class="contact-link">
+                                Написать письмо
+                            </a>
+                        </div>
+                    </div>
+                    
+                    <div class="contact-method">
+                        <div class="method-icon">
+                            <i class="fab fa-telegram"></i>
+                        </div>
+                        <div class="method-info">
+                            <h3>Telegram</h3>
+                            <p>Кирилл Котюжан</p>
+                            <a href="https://t.me/kirill_kot" class="contact-link" target="_blank">
+                                Написать в Telegram
+                            </a>
+                        </div>
+                    </div>
+                    
+                    <div class="contact-method">
+                        <div class="method-icon">
+                            <i class="fab fa-github"></i>
+                        </div>
+                        <div class="method-info">
+                            <h3>GitHub</h3>
+                            <p>kirill-mechanic</p>
+                            <a href="https://github.com/kirill-kotyuzhan" class="contact-link" target="_blank">
+                                Посмотреть проекты
+                            </a>
+                        </div>
+                    </div>
+                    
+                    <div class="contact-method">
+                        <div class="method-icon">
+                            <i class="fab fa-linkedin"></i>
+                        </div>
+                        <div class="method-info">
+                            <h3>LinkedIn</h3>
+                            <p>Кирилл Котюжан</p>
+                            <a href="https://linkedin.com/in/kirill-kotyuzhan" class="contact-link" target="_blank">
+                                Связаться в LinkedIn
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Contact Form -->
+            <div class="contact-form-section">
+                <h2>Отправить сообщение</h2>
+                <form class="contact-form" method="POST">
+                    {% csrf_token %}
+                    <div class="form-group">
+                        <label for="name">Ваше имя</label>
+                        <input type="text" id="name" name="name" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="email">Email</label>
+                        <input type="email" id="email" name="email" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="subject">Тема</label>
+                        <input type="text" id="subject" name="subject" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="message">Сообщение</label>
+                        <textarea id="message" name="message" rows="6" required></textarea>
+                    </div>
+                    
+                    <button type="submit" class="btn btn-primary btn-large">
+                        <i class="fas fa-paper-plane"></i> Отправить сообщение
+                    </button>
+                </form>
+            </div>
+        </div>
+
+        <!-- Additional Info -->
+        <section class="additional-info">
+            <div class="info-grid">
+                <div class="info-card">
+                    <div class="info-icon">
+                        <i class="fas fa-clock"></i>
+                    </div>
+                    <h3>Время ответа</h3>
+                    <p>Обычно отвечаю не часто, поэтому зарание прошу прошение.</p>
+                </div>
+                
+                <div class="info-card">
+                    <div class="info-icon">
+                        <i class="fas fa-language"></i>
+                    </div>
+                    <h3>Языки</h3>
+                    <p>Русский, English (базовый)</p>
+                </div>
+                
+                <div class="info-card">
+                    <div class="info-icon">
+                        <i class="fas fa-map-marker-alt"></i>
+                    </div>
+                    <h3>Местоположение</h3>
+                    <p>Молдова Кишинев, работаю удаленно</p>
+                </div>
+                
+                <div class="info-card">
+                    <div class="info-icon">
+                        <i class="fas fa-calendar"></i>
+                    </div>
+                    <h3>Доступность</h3>
+                    <p>Готов к новым проектам</p>
+                </div>
+            </div>
+        </section>
+    </div>
+</div>
+{% endblock %}
+
+

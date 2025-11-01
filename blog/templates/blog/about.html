@@ -1,0 +1,179 @@
+{% extends 'blog/base.html' %}
+{% load static %}
+
+{% block title %}О себе - Кирилл Котюжан{% endblock %}
+
+{% block content %}
+<div class="about-page">
+    <div class="container">
+        <!-- Hero Section -->
+        <section class="about-hero">
+            <div class="about-hero-content">
+                <div class="about-text">
+                    <h1 class="about-title">Привет! Я Кирилл Котюжан</h1>
+                    <h2 class="about-subtitle">Программист Python & Веб-разработчик</h2>
+                    
+                    <div class="about-description">
+                        <p>
+                            Я изучаю язык программирования Python и в будущем хочу заниматься разработкой сайтов. 
+                            Программирование для меня - это не просто работа, а страсть и способ самовыражения.
+                        </p>
+                        <p>
+                            На этом сайте я делюсь своим опытом изучения программирования, создаю интересные проекты 
+                            и рассказываю о том, как развиваюсь как разработчик.
+                        </p>
+                    </div>
+                    
+                    <div class="about-stats">
+                        <div class="stat">
+                            <span class="stat-number">{{ profile.user.post_set.count|default:"0" }}</span>
+                            <span class="stat-label">Постов в блоге</span>
+                        </div>
+                        <div class="stat">
+                            <span class="stat-number">{{ skills_by_category|length|default:"0" }}</span>
+                            <span class="stat-label">Навыков</span>
+                        </div>
+                        <div class="stat">
+                            <span class="stat-number">∞</span>
+                            <span class="stat-label">Идей для проектов</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Skills Section -->
+        <section class="skills-detailed">
+            <h2 class="section-title">Мои навыки и технологии</h2>
+            
+            {% for category, skills in skills_by_category.items %}
+            <div class="skill-category">
+                <h3 class="category-title">{{ category }}</h3>
+                <div class="skills-list">
+                    {% for skill in skills %}
+                    <div class="skill-item">
+                        <div class="skill-info">
+                            <span class="skill-name">{{ skill.name }}</span>
+                            <span class="skill-level">{{ skill.level }}%</span>
+                        </div>
+                        <div class="skill-bar">
+                            <div class="skill-progress" style="width: {{ skill.level }}%"></div>
+                        </div>
+                    </div>
+                    {% endfor %}
+                </div>
+            </div>
+            {% empty %}
+            <div class="no-skills">
+                <i class="fas fa-code"></i>
+                <h3>Навыки скоро появятся</h3>
+                <p>Я изучаю новые технологии и скоро здесь будет полный список моих навыков.</p>
+            </div>
+            {% endfor %}
+        </section>
+
+        <!-- Journey Section -->
+        <section class="journey-section">
+            <h2 class="section-title">Мой путь в программировании</h2>
+            
+            <div class="timeline">
+                <div class="timeline-item">
+                    <div class="timeline-marker">
+                        <i class="fas fa-play"></i>
+                    </div>
+                    <div class="timeline-content">
+                        <h3>Начало изучения Python</h3>
+                        <p>Решил изучить программирование и выбрал Python как первый язык. Начал с основ синтаксиса и простых программ.</p>
+                        <span class="timeline-date">2024</span>
+                    </div>
+                </div>
+                
+                <div class="timeline-item">
+                    <div class="timeline-marker">
+                        <i class="fas fa-code"></i>
+                    </div>
+                    <div class="timeline-content">
+                        <h3>Изучение веб-разработки</h3>
+                        <p>Познакомился с Python и начал изучать создание веб-приложений. Создал первые проекты и понял, что это мое призвание.</p>
+                        <span class="timeline-date">2025</span>
+                    </div>
+                </div>
+                
+                <div class="timeline-item">
+                    <div class="timeline-marker">
+                        <i class="fas fa-rocket"></i>
+                    </div>
+                    <div class="timeline-content">
+                        <h3>Создание блога</h3>
+                        <p>Создал этот блог на Python, чтобы делиться опытом и развиваться как программист. Это мой первый серьезный проект.</p>
+                        <span class="timeline-date">2025</span>
+                    </div>
+                </div>
+                
+                <div class="timeline-item future">
+                    <div class="timeline-marker">
+                        <i class="fas fa-star"></i>
+                    </div>
+                    <div class="timeline-content">
+                        <h3>Планы на будущее</h3>
+                        <p>Хочу стать веб-разработчиком, изучить больше технологий и создавать крутые проекты!</p>
+                        <span class="timeline-date">Будущее</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Interests Section -->
+        <section class="interests-section">
+            <h2 class="section-title">Что меня интересует</h2>
+            
+            <div class="interests-grid">
+                <div class="interest-card">
+                    <div class="interest-icon">
+                        <i class="fas fa-laptop-code"></i>
+                    </div>
+                    <h3>Веб-разработка</h3>
+                    <p>Создание современных веб-приложений с использованием Python и Django</p>
+                </div>
+                
+                <div class="interest-card">
+                    <div class="interest-icon">
+                        <i class="fas fa-mobile-alt"></i>
+                    </div>
+                    <h3>Мобильная разработка</h3>
+                    <p>Изучаю возможности создания мобильных приложений</p>
+                </div>
+                
+                <div class="interest-card">
+                    <div class="interest-icon">
+                        <i class="fas fa-brain"></i>
+                    </div>
+                    <h3>Искусственный интеллект</h3>
+                    <p>Интересуюсь машинным обучением и AI технологиями. Например хорошие помошники для написания кода - это Cloude и Cursor.</p>
+                </div>
+                
+                <div class="interest-card">
+                    <div class="interest-icon">
+                        <i class="fas fa-gamepad"></i>
+                    </div>
+                    <h3>Разработка игр</h3>
+                    <p>Хочу попробовать создать простые игры на Python. Но все же меня намного больше привлекает веб-разроботка.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact CTA -->
+        <section class="contact-cta">
+            <div class="cta-content">
+                <h2>Давайте работать вместе!</h2>
+                <p>Если у вас есть интересная идея или вы хотите сотрудничать, я всегда открыт для новых возможностей.</p>
+                <a href="{% url 'contact' %}" class="btn btn-primary btn-large">
+                    <i class="fas fa-envelope"></i> Связаться со мной
+                </a>
+            </div>
+        </section>
+    </div>
+</div>
+{% endblock %}
+
+
